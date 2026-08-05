@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QCM Surveillé – 30 min</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        /* --- STYLES (inchangés) --- */
+        *{box-sizing:border-box;margin:0;padding:0}:root{--primary:#1e3a8a;--primary-light:#3b82f6;--primary-bg:#eff6ff;--success:#16a34a;--success-bg:#f0fdf4;--danger:#dc2626;--danger-bg:#fef2f2;--gray:#64748b;--gray-light:#f1f5f9;--border:#e2e8f0;--radius:12px;--shadow:0 10px 30px rgba(0,0,0,.08)}body{font-family:'Segoe UI',system-ui,sans-serif;background:#f8fafc;padding:20px;min-height:100vh;display:flex;justify-content:center;align-items:center;font-size:17px;line-height:1.6;color:#0f172a}.container{max-width:950px;width:100%;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 35px}@media(max-width:640px){.container{padding:15px}body{padding:10px}}.header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--border);padding-bottom:15px;margin-bottom:25px;flex-wrap:wrap;gap:12px}.header h1{font-size:1.7rem;color:var(--primary)}.timer-badge{background:#fef3c7;color:#b45309;padding:8px 20px;border-radius:40px;font-weight:700;font-size:1.3rem;display:flex;align-items:center;gap:8px;border:1px solid #fde68a;transition:.2s}.timer-badge.warning{background:#fee2e2;color:#b91c1c;border-color:#fca5a5;animation:pulse 1s infinite}@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(.97)}}.rules-card{background:var(--primary-bg);border-left:6px solid var(--primary-light);padding:22px 28px;border-radius:var(--radius);margin-bottom:28px}.rules-card h2{color:var(--primary);margin-bottom:8px}.rules-card ul{margin-left:22px;margin-bottom:12px}.btn{background:var(--primary-light);color:#fff;border:none;padding:13px 32px;font-size:1.05rem;font-weight:700;border-radius:50px;cursor:pointer;transition:background .2s,transform .1s}.btn:hover{background:var(--primary)}.btn:active{transform:scale(.96)}.btn-secondary{background:var(--gray)}.btn-secondary:hover{background:#475569}.btn-success{background:var(--success)}.btn-success:hover{background:#15803d}.btn-danger{background:var(--danger)}.btn-danger:hover{background:#b91c1c}.btn-outline{background:transparent;color:var(--primary);border:2px solid var(--primary-light);padding:10px 24px}.btn-outline:hover{background:var(--primary-light);color:#fff}.hidden{display:none!important}.progress-container{width:100%;background:var(--border);border-radius:20px;height:10px;margin-bottom:22px;overflow:hidden}.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary-light),#60a5fa);width:0;transition:width .4s ease;border-radius:20px}.question-wrapper{overflow:hidden}.question-slide{transition:transform .25s ease,opacity .25s ease}.exercise-tag{background:var(--primary);color:#fff;padding:4px 16px;border-radius:30px;font-size:.8rem;font-weight:700;display:inline-block;margin-bottom:10px}.exercise-context{background:var(--gray-light);padding:16px 20px;border-radius:var(--radius);border:1px solid var(--border);margin-bottom:20px;font-size:.95rem}.exercise-context table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;border-radius:6px;overflow:hidden}.exercise-context th,.exercise-context td{border:1px solid var(--border);padding:8px 12px;text-align:center}.exercise-context th{background:#e2e8f0}.question-text{font-size:1.2rem;font-weight:600;margin-bottom:22px;line-height:1.6}.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.options-grid{grid-template-columns:1fr}}.option-label{display:flex;align-items:center;padding:14px 18px;border:2px solid var(--border);border-radius:var(--radius);cursor:pointer;background:#fff;transition:all .15s;font-weight:500}.option-label:hover{border-color:var(--primary-light);background:var(--primary-bg)}.option-label input{margin-right:14px;accent-color:var(--primary-light);transform:scale(1.2);flex-shrink:0}.option-label.selected{border-color:var(--primary-light);background:#dbeafe;box-shadow:0 0 0 2px rgba(59,130,246,.2)}.controls{display:flex;justify-content:space-between;align-items:center;margin-top:30px;padding-top:20px;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px}#questionCounter{font-size:.95rem;font-weight:600;color:var(--gray);background:var(--gray-light);padding:6px 18px;border-radius:30px}.results-card{text-align:center;padding:10px 0 20px}.score-circle{width:120px;height:120px;border-radius:50%;background:var(--primary-bg);display:flex;align-items:center;justify-content:center;margin:10px auto;font-size:2.8rem;font-weight:800;color:var(--primary);border:4px solid var(--primary-light)}.stats-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:20px 0}.stat-chip{background:var(--gray-light);padding:8px 18px;border-radius:40px;font-weight:600;font-size:.9rem;border:1px solid var(--border)}.stat-chip .good{color:var(--success)}.stat-chip .bad{color:var(--danger)}.filter-bar{display:flex;gap:12px;margin:20px 0 15px;flex-wrap:wrap;align-items:center}.filter-bar select,.filter-bar button{padding:8px 16px;border-radius:40px;border:1px solid var(--border);background:#fff;font-size:.95rem;cursor:pointer}.filter-bar select:focus,.filter-bar button:focus{outline:2px solid var(--primary-light)}.review-item{padding:16px 20px;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:14px;transition:.2s;background:#fff}.review-item.correct{border-left:6px solid var(--success);background:var(--success-bg)}.review-item.incorrect{border-left:6px solid var(--danger);background:var(--danger-bg)}.review-item .q-head{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}.review-item .formula-block{margin-top:10px;padding:12px 16px;background:#fef9e7;border-radius:6px;border:1px solid #fde68a;font-family:'Courier New',monospace;font-size:1.05rem;color:#1e293b}.btn-restart{margin-top:25px}.interrupt-banner{background:#fee2e2;color:#b91c1c;padding:15px 20px;border-radius:var(--radius);margin-bottom:20px;border-left:6px solid var(--danger);font-weight:600;text-align:center}.webcam-container{text-align:center;margin:20px 0}#webcamVideo{width:100%;max-width:400px;border-radius:var(--radius);border:2px solid var(--border);background:#000;min-height:200px;object-fit:cover}#snapshotCanvas{display:none}.luminosity-msg{font-weight:600;margin:10px 0;padding:8px;border-radius:6px}.luminosity-msg.ok{color:var(--success);background:var(--success-bg)}.luminosity-msg.fail{color:var(--danger);background:var(--danger-bg)}.status-led{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px}.status-led.green{background:#16a34a}.status-led.red{background:#dc2626;animation:pulse 1s infinite}#visionStatus{font-weight:600;font-size:.9rem;margin-left:10px}.cam-error{color:var(--danger);background:var(--danger-bg);padding:12px;border-radius:var(--radius);margin:10px 0}
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <div class="header">
+        <h1>📐 QCM Surveillé <span id="visionStatus"><span class="status-led green" id="visionLed"></span> Vision OK</span></h1>
+        <div class="timer-badge" id="timerBadge"><span id="timeDisplay">30:00</span></div>
+    </div>
+
+    <div id="captureScreen">
+        <div class="rules-card">
+            <h2>📸 Vérification d'identité</h2>
+            <p>Cliquez sur le bouton ci-dessous pour activer votre caméra.</p>
+            <p style="font-size:0.9rem; color:var(--gray);">Assurez-vous d'être bien éclairé(e) et de faire face à la caméra.</p>
+        </div>
+        <div class="webcam-container">
+            <video id="webcamVideo" autoplay playsinline muted></video>
+            <canvas id="snapshotCanvas"></canvas>
+            <div id="camStatus" style="margin-top:8px; font-weight:500;"></div>
+        </div>
+        <div id="luminosityMsg" class="luminosity-msg"></div>
+        <button class="btn" id="activateCamBtn">📷 Activer la caméra</button>
+        <button class="btn" id="captureBtn" disabled>📷 Prendre la photo</button>
+        <button class="btn btn-success" id="startAfterCaptureBtn" disabled>▶ Démarrer l'épreuve</button>
+        <p id="captureStatus" style="margin-top:10px; font-weight:500;"></p>
+    </div>
+
+    <div id="quizScreen" class="hidden">
+        <div class="progress-container"><div class="progress-fill" id="progressFill"></div></div>
+        <div id="exerciseInfo"></div>
+        <div class="question-wrapper"><div class="question-slide" id="questionSlide"><div class="question-text" id="questionText"></div><div class="options-grid" id="optionsContainer"></div></div></div>
+        <div class="controls">
+            <button class="btn btn-secondary" id="prevBtn">◀ Précédent</button>
+            <span id="questionCounter">1 / 30</span>
+            <button class="btn" id="nextBtn">Suivant ▶</button>
+        </div>
+    </div>
+
+    <div id="resultScreen" class="hidden">
+        <div id="interruptBanner" class="interrupt-banner hidden"></div>
+        <div class="results-card">
+            <h2>🏁 Résultats</h2>
+            <div class="score-circle"><span id="finalScore">0</span></div>
+            <p style="font-size:1.2rem; font-weight:600;" id="scoreMessage"></p>
+            <div class="stats-grid" id="statsGrid"></div>
+        </div>
+        <div class="filter-bar">
+            <span style="font-weight:600;">Filtrer :</span>
+            <select id="filterSelect"><option value="all">📋 Toutes</option><option value="correct">✅ Correctes</option><option value="incorrect">❌ Incorrectes</option></select>
+            <button class="btn-outline" id="toggleExplainBtn">📖 Afficher / Masquer les formules</button>
+        </div>
+        <div id="reviewContainer"></div>
+        <button class="btn btn-restart" onclick="location.reload()">🔄 Recommencer</button>
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    // DONNÉES DU QCM (30 questions) – identiques
+    // ============================================================
+    const quizData = [
+        {exNum:"EXERCICE 1",exTitle:"Probabilités et Santé",context:`Dans un lycée de 1 400 élèves, 150 ont eu une gastro-entérite. 5% de la population a eu la grippe. 14 élèves ont eu les deux maladies.<br><em>A : Gastro-entérite | B : Grippe</em><table><tr><th></th><th>A</th><th>Non A</th><th>Total</th></tr><tr><th>B</th><td>14</td><td>56</td><td>70</td></tr><tr><th>Non B</th><td>136</td><td>1194</td><td>1330</td></tr><tr><th>Total</th><td>150</td><td>1250</td><td>1400</td></tr></table>`,question:"QUESTION 1 : Pourcentage de grippés parmi les gastro-entérites (à 0,1%) ?",options:["A. 9,3%","B. 9,6%","C. 9,7%","D. Autre"],answer:0,formula:"\\( \\frac{14}{150} = 0,09333 \\) → \\( 0,09333 \\times 100 = 9,33\\% \\) arrondi à 9,3%"},
+        {exNum:"EXERCICE 1",exTitle:"Probabilités et Santé",context:"Mêmes données.",question:"QUESTION 2 : \\(P_E(A)\\) à 0,001 près ?",options:["A. 0,097","B. 0,107","C. 0,110","D. Autre"],answer:1,formula:"\\( P_E(A) = \\frac{150}{1400} = 0,10714 \\) → 0,107"},
+        {exNum:"EXERCICE 1",exTitle:"Probabilités et Santé",context:"Mêmes données.",question:"QUESTION 3 : \\(P_E(B)\\) à 0,001 près ?",options:["A. 0,050","B. 0,052","C. 0,055","D. Autre"],answer:0,formula:"\\( P_E(B) = \\frac{70}{1400} = 0,05 \\)"},
+        {exNum:"EXERCICE 1",exTitle:"Probabilités et Santé",context:"Mêmes données.",question:"QUESTION 4 : \\(P_E(B \\cap \\bar{A})\\) ?",options:["A. 0,023","B. 0,037","C. 0,040","D. Autre"],answer:2,formula:"\\( P_E(B \\cap \\bar{A}) = \\frac{56}{1400} = 0,04 \\)"},
+        {exNum:"EXERCICE 1",exTitle:"Probabilités et Santé",context:"Mêmes données.",question:"QUESTION 5 : \\(P_E(A \\cap B)\\) en % ?",options:["A. 1,0%","B. 2,0%","C. 5,0%","D. Autre"],answer:0,formula:"\\( P_E(A \\cap B) = \\frac{14}{1400} = 0,01 \\) → 1%"},
+        {exNum:"EXERCICE 1",exTitle:"Probabilités et Santé",context:"Mêmes données.",question:"QUESTION 6 : \\(P_E(A \\cup B)\\) en % ?",options:["A. 14,0%","B. 14,7%","C. 15,0%","D. Autre"],answer:1,formula:"\\( P_E(A \\cup B) = \\frac{150 + 70 - 14}{1400} = \\frac{206}{1400} = 0,14714 \\) → 14,7%"},
+        {exNum:"EXERCICE 1",exTitle:"Probabilités et Santé",context:"Mêmes données.",question:"QUESTION 7 : \\(P_E(\\bar{A} \\cap \\bar{B})\\) à 0,001 près ?",options:["A. 0,853","B. 0,893","C. 0,912","D. Autre"],answer:0,formula:"\\( P_E(\\bar{A} \\cap \\bar{B}) = \\frac{1194}{1400} = 0,852857 \\) → 0,853"},
+        {exNum:"EXERCICE 2",exTitle:"Analyse de Fonctions",context:"Coût : \\(f(x) = \\frac{1}{2}x + e^{-\\frac{1}{2}x + \\frac{1}{2}}\\)<br>Recette : \\(p(x) = 0,6x\\) sur \\([0;4]\\).",question:"QUESTION 8 : \\(f'(x)\\) ?",options:["A. \\(\\frac{1}{2}[1 - e^{-\\frac{1}{2}(x-1)}]\\)","B. \\(\\frac{1}{2}[1 - e^{-\\frac{1}{2}(x+1)}]\\)","C. Autre"],answer:0,formula:"\\( f'(x) = \\frac{1}{2} - \\frac{1}{2}e^{-\\frac{1}{2}x+\\frac{1}{2}} = \\frac{1}{2}\\left[1 - e^{-\\frac{1}{2}(x-1)}\\right] \\)"},
+        {exNum:"EXERCICE 2",exTitle:"Analyse de Fonctions",context:"Mêmes données.",question:"QUESTION 9 : Solution de \\(\\frac{1}{2} - e^{-\\frac{1}{2}x + \\frac{1}{2}} \\ge 0\\) sur \\([0;4]\\) ?",options:["A. [0 ; 2,39]","B. [2,39 ; 4]","C. Autre"],answer:1,formula:"\\( \\frac{1}{2} \\ge e^{-\\frac{1}{2}x+\\frac{1}{2}} \\) → \\( \\ln(\\frac{1}{2}) \\ge -\\frac{1}{2}x+\\frac{1}{2} \\) → \\( x \\ge 1 + 2\\ln(2) \\approx 2,39 \\)"},
+        {exNum:"EXERCICE 2",exTitle:"Analyse de Fonctions",context:"Mêmes données.",question:"QUESTION 10 : Solution de \\(f(x) = p(x)\\) (graphique) ?",options:["A. 1,25","B. 2,50","C. 3,25","D. Autre"],answer:2,formula:"Lecture graphique : intersection en \\(x = 3,25\\)"},
+        {exNum:"EXERCICE 2",exTitle:"Analyse de Fonctions",context:"\\(g(x) = p(x) - f(x) = -e^{-\\frac{1}{2}x + \\frac{1}{2}}\\).",question:"QUESTION 11 : \\(g(3,24)\\) à \\(10^{-4}\\) par défaut ?",options:["A. -0,0023","B. -0,0024","C. Autre"],answer:0,formula:"\\( g(3,24) = -e^{-1,62+0,5} = -e^{-1,12} \\approx -0,00228 \\) → par défaut : -0,0023"},
+        {exNum:"EXERCICE 2",exTitle:"Analyse de Fonctions",context:"Mêmes données.",question:"QUESTION 12 : \\(g(3,25)\\) à \\(10^{-4}\\) par excès ?",options:["A. 0,0004","B. 0,0008","C. Autre"],answer:0,formula:"\\( g(3,25) \\approx -0,00231 \\) → écart par excès : \\( -0,00231 - (-0,0027) = 0,0004 \\)"},
+        {exNum:"EXERCICE 2",exTitle:"Analyse de Fonctions",context:"Mêmes données.",question:"QUESTION 13 : Nombre minimal de composants (en unités) pour ne pas être déficitaire ?",options:["A. 320","B. 325","C. 326","D. Autre"],answer:1,formula:"\\( x = 3,25 \\) centaines → \\( 3,25 \\times 100 = 325 \\) composants"},
+        {exNum:"EXERCICE 3",exTitle:"Ajustement Logarithmique",context:"Transition M1 → M2. Pourcentage \\(y\\) selon \\(t\\) (min). On pose \\(x = \\ln(t)\\).",question:"QUESTION 14 : Équation de la droite d'ajustement \\(y(x)\\) ?",options:["A. y = 0,44x + 2,20","B. y = 0,52x + 2,10","C. Autre"],answer:0,formula:"Ajustement linéaire : \\( y = 0,44x + 2,20 \\)"},
+        {exNum:"EXERCICE 3",exTitle:"Ajustement Logarithmique",context:"Mêmes données.",question:"QUESTION 15 : \\(y(t)\\) ?",options:["A. y = 0,44 ln(t) + 2,20","B. y = e^{0,44t + 2,20}","C. Autre"],answer:0,formula:"\\( x = \\ln(t) \\) → \\( y = 0,44\\ln(t) + 2,20 \\)"},
+        {exNum:"EXERCICE 3",exTitle:"Ajustement Logarithmique",context:"Mêmes données.",question:"QUESTION 16 : \\(y(15)\\) estimé ?",options:["A. 3,391%","B. 3,450%","C. Autre"],answer:0,formula:"\\( y(15) = 0,44 \\ln(15) + 2,20 \\approx 0,44 \\times 2,708 + 2,20 = 3,391\\% \\)"},
+        {exNum:"EXERCICE 3",exTitle:"Ajustement Logarithmique",context:"Mêmes données.",question:"QUESTION 17 : Vitesse instantanée \\(y'(t)\\) ?",options:["A. 0,44 / t","B. 0,44 t","C. Autre"],answer:0,formula:"\\( y'(t) = 0,44 \\times \\frac{1}{t} = \\frac{0,44}{t} \\)"},
+        {exNum:"EXERCICE 3",exTitle:"Ajustement Logarithmique",context:"Seuil commercialisable : \\(y > 3,55\\%\\).",question:"QUESTION 18 : Temps (min) pour atteindre 3,55% ?",options:["A. 18 min","B. 22 min","C. 25 min","D. Autre"],answer:1,formula:"\\( 0,44\\ln(t) + 2,20 = 3,55 \\) → \\( \\ln(t) = \\frac{1,35}{0,44} \\approx 3,068 \\) → \\( t = e^{3,068} \\approx 21,5 \\) min → arrondi à 22 min"},
+        {exNum:"EXERCICE 4",exTitle:"Décroissance Radioactive",context:"Thallium : \\(u_0 = 60\\) MBq. \\(u_n\\) après \\(n\\) demi-vies.",question:"QUESTION 19 : \\(u_3\\) en MBq ?",options:["A. 30","B. 20","C. 15","D. Autre"],answer:3,formula:"\\( u_1 = 60/2 = 30 \\), \\( u_2 = 30/2 = 15 \\), \\( u_3 = 15/2 = 7,5 \\) → réponse D (Autre)"},
+        {exNum:"EXERCICE 4",exTitle:"Décroissance Radioactive",context:"Mêmes données.",question:"QUESTION 20 : \\(u_{n+1}\\) en fonction de \\(u_n\\) ?",options:["A. u_{n+1} = 2 u_n","B. u_{n+1} = u_n / 2","C. Autre"],answer:1,formula:"\\( u_{n+1} = \\frac{u_n}{2} \\)"},
+        {exNum:"EXERCICE 4",exTitle:"Décroissance Radioactive",context:"Mêmes données.",question:"QUESTION 21 : La suite est-elle arithmétique ?",options:["A. VRAI","B. FAUX"],answer:1,formula:"Suite géométrique de raison \\(1/2\\) → non arithmétique (FAUX)"},
+        {exNum:"EXERCICE 4",exTitle:"Décroissance Radioactive",context:"Mêmes données.",question:"QUESTION 22 : Activité après 5 demi-vies (MBq) ?",options:["A. 1,800","B. 1,870","C. 1,875","D. Autre"],answer:2,formula:"\\( u_5 = \\frac{60}{2^5} = \\frac{60}{32} = 1,875 \\)"},
+        {exNum:"EXERCICE 4",exTitle:"Décroissance Radioactive",context:"Mêmes données.",question:"QUESTION 23 : Plus petit \\(n\\) tel que \\(u_n < 0,25\\) MBq ?",options:["A. 7","B. 8","C. 9","D. Autre"],answer:2,formula:"\\( \\frac{60}{2^n} < 0,25 \\) → \\( 2^n > 240 \\) → \\( 2^7=128 \\), \\( 2^8=256 \\) → \\( n = 8 \\)"},
+        {exNum:"EXERCICE 4",exTitle:"Décroissance Radioactive",context:"Demi-vie = 3 jours.",question:"QUESTION 24 : Jours pour que l'activité < 0,42% de l'initiale ?",options:["A. 21 jours","B. 24 jours","C. 27 jours","D. Autre"],answer:1,formula:"\\( \\left(\\frac{1}{2}\\right)^n < 0,0042 \\) → \\( n \\ge 8 \\) → \\( 8 \\times 3 = 24 \\) jours"},
+        {exNum:"EXERCICE 5",exTitle:"Modélisation Pollution",context:"Exposés au NO2. Ajustement : \\(y = -0,26x + 3,11\\). En 2017 (rang 7) : 1,3M.",question:"QUESTION 25 : En 2017, pop totale 12,2M. % d'exposés ?",options:["A. 10,7%","B. 12,3%","C. 13,1%","D. Autre"],answer:0,formula:"\\( \\frac{1,3}{12,2} = 0,10656 \\) → 10,7%"},
+        {exNum:"EXERCICE 5",exTitle:"Modélisation Pollution",context:"Mêmes données.",question:"QUESTION 26 : Taux d'évolution global 2010→2017 (2,9M → 1,3M) ?",options:["A. -55,17%","B. -56,15%","C. -56,51%","D. Autre"],answer:0,formula:"\\( \\frac{1,3 - 2,9}{2,9} = \\frac{-1,6}{2,9} \\approx -0,5517 \\) → -55,17%"},
+        {exNum:"EXERCICE 5",exTitle:"Modélisation Pollution",context:"Mêmes données.",question:"QUESTION 27 : Taux annuel moyen entre 2010 et 2017 ?",options:["A. -9,12%","B. -10,84%","C. -11,35%","D. Autre"],answer:1,formula:"\\( (1 - 0,5517)^{1/7} - 1 \\approx -0,1084 \\) → -10,84%"},
+        {exNum:"EXERCICE 5",exTitle:"Modélisation Pollution",context:"Mêmes données.",question:"QUESTION 28 : Année où exposés < 0,5 million ?",options:["A. 2019","B. 2020","C. 2021","D. Autre"],answer:1,formula:"\\( -0,26x + 3,11 < 0,5 \\) → \\( -0,26x < -2,61 \\) → \\( x > 10,038 \\) → rang 10 = 2020"},
+        {exNum:"EXERCICE 5",exTitle:"Modélisation Pollution",context:"Mêmes données.",question:"QUESTION 29 : Coefficient de corrélation \\(r\\) ?",options:["A. -0,97","B. -0,92","C. -0,88","D. Autre"],answer:0,formula:"\\( r \\approx -0,97 \\) (corrélation très forte négative)"},
+        {exNum:"EXERCICE 5",exTitle:"Modélisation Pollution",context:"Mêmes données.",question:"QUESTION 30 : Année où plus aucun exposé (\\(y=0\\)) ?",options:["A. 2021","B. 2022","C. 2024","D. Autre"],answer:1,formula:"\\( -0,26x + 3,11 = 0 \\) → \\( x = \\frac{3,11}{0,26} \\approx 11,96 \\) → rang 12 = 2022"}
+    ];
+
+    // ============================================================
+    // ÉTAT
+    // ============================================================
+    let currentIndex = 0;
+    const total = quizData.length;
+    let userAnswers = new Array(total).fill(null);
+    let timerInterval = null;
+    let timeLeft = 1800;
+    let quizActive = false;
+    let isInterrupted = false;
+    let initialWindowWidth = 0, initialWindowHeight = 0;
+    let webcamStream = null;
+    let luminosityOK = false;
+    let monitoringInterval = null;
+    let faceLostTimestamp = null;
+    let previousFrameData = null;
+    let camReady = false;
+    let camCheckInterval = null;
+
+    // DOM refs
+    const captureScreen = document.getElementById('captureScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    const timeDisplay = document.getElementById('timeDisplay');
+    const timerBadge = document.getElementById('timerBadge');
+    const progressFill = document.getElementById('progressFill');
+    const exerciseInfo = document.getElementById('exerciseInfo');
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const questionSlide = document.getElementById('questionSlide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const questionCounter = document.getElementById('questionCounter');
+    const finalScore = document.getElementById('finalScore');
+    const scoreMessage = document.getElementById('scoreMessage');
+    const statsGrid = document.getElementById('statsGrid');
+    const reviewContainer = document.getElementById('reviewContainer');
+    const filterSelect = document.getElementById('filterSelect');
+    const toggleExplainBtn = document.getElementById('toggleExplainBtn');
+    const interruptBanner = document.getElementById('interruptBanner');
+    const webcamVideo = document.getElementById('webcamVideo');
+    const snapshotCanvas = document.getElementById('snapshotCanvas');
+    const activateCamBtn = document.getElementById('activateCamBtn');
+    const captureBtn = document.getElementById('captureBtn');
+    const startAfterCaptureBtn = document.getElementById('startAfterCaptureBtn');
+    const captureStatus = document.getElementById('captureStatus');
+    const luminosityMsg = document.getElementById('luminosityMsg');
+    const visionLed = document.getElementById('visionLed');
+    const visionStatus = document.getElementById('visionStatus');
+    const camStatus = document.getElementById('camStatus');
+
+    // ============================================================
+    // WEBCAM – DÉMARRAGE APRÈS CLIC
+    // ============================================================
+    async function startWebcam() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: 'user', width: 640, height: 480 }
+            });
+            webcamStream = stream;
+            webcamVideo.srcObject = stream;
+            webcamVideo.muted = true;
+
+            // Lancer la lecture et attendre que la vidéo soit active
+            await webcamVideo.play();
+
+            // Vérifier que la vidéo n'est pas noire
+            let attempts = 0;
+            const maxAttempts = 20;
+            const checkVideo = () => {
+                attempts++;
+                if (webcamVideo.readyState >= 2 && webcamVideo.videoWidth > 0) {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = webcamVideo.videoWidth;
+                    canvas.height = webcamVideo.videoHeight;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(webcamVideo, 0, 0, canvas.width, canvas.height);
+                    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const data = imageData.data;
+                    let total = 0;
+                    for (let i = 0; i < data.length; i += 4) {
+                        total += data[i] + data[i+1] + data[i+2];
+                    }
+                    const avg = total / (data.length / 4);
+                    if (avg > 20) {
+                        camReady = true;
+                        captureBtn.disabled = false;
+                        captureStatus.textContent = '📷 Caméra prête – cliquez sur "Prendre la photo"';
+                        camStatus.textContent = '✅ Caméra active';
+                        activateCamBtn.textContent = '✅ Caméra activée';
+                        activateCamBtn.disabled = true;
+                        // Lancer la vérification périodique de l'état de la caméra
+                        if (camCheckInterval) clearInterval(camCheckInterval);
+                        camCheckInterval = setInterval(() => {
+                            if (webcamVideo.paused || webcamVideo.ended) {
+                                camReady = false;
+                                captureBtn.disabled = true;
+                                captureStatus.textContent = '⏳ Flux interrompu – réactivez la caméra';
+                                camStatus.textContent = '⚠️ Caméra en pause';
+                            } else {
+                                camReady = true;
+                                captureBtn.disabled = false;
+                            }
+                        }, 1000);
+                        return;
+                    }
+                }
+                if (attempts >= maxAttempts) {
+                    captureStatus.textContent = '❌ La caméra reste noire – vérifiez votre éclairage ou réessayez.';
+                    camStatus.innerHTML = '<span class="cam-error">❌ Image noire détectée</span>';
+                    return;
+                }
+                setTimeout(checkVideo, 300);
+            };
+            checkVideo();
+
+        } catch (err) {
+            captureStatus.textContent = '❌ Erreur d\'accès à la caméra : ' + err.message;
+            camStatus.innerHTML = `<span class="cam-error">❌ ${err.message}</span>`;
+            captureBtn.disabled = true;
+        }
+    }
+
+    // ============================================================
+    // CAPTURE PHOTO & LUMINOSITÉ INITIALE
+    // ============================================================
+    function capturePhoto() {
+        if (!camReady) {
+            captureStatus.textContent = '⏳ Attendez que la caméra soit prête...';
+            return;
+        }
+        const canvas = snapshotCanvas;
+        const ctx = canvas.getContext('2d');
+        canvas.width = webcamVideo.videoWidth || 640;
+        canvas.height = webcamVideo.videoHeight || 480;
+        ctx.drawImage(webcamVideo, 0, 0, canvas.width, canvas.height);
+
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = imageData.data;
+        let totalLum = 0;
+        for (let i = 0; i < data.length; i += 4) {
+            totalLum += 0.299 * data[i] + 0.587 * data[i+1] + 0.114 * data[i+2];
+        }
+        const avgLum = totalLum / (data.length / 4);
+        const threshold = 80;
+        if (avgLum < threshold) {
+            luminosityMsg.textContent = '❌ Photo trop sombre (moyenne : ' + Math.round(avgLum) + '). Améliorez l\'éclairage.';
+            luminosityMsg.className = 'luminosity-msg fail';
+            luminosityOK = false;
+            startAfterCaptureBtn.disabled = true;
+            captureStatus.textContent = '❌ Luminosité insuffisante – réessayez';
+        } else {
+            luminosityMsg.textContent = '✅ Luminosité correcte (moyenne : ' + Math.round(avgLum) + '). Vous pouvez démarrer.';
+            luminosityMsg.className = 'luminosity-msg ok';
+            luminosityOK = true;
+            startAfterCaptureBtn.disabled = false;
+            captureStatus.textContent = '✅ Photo validée – vous pouvez démarrer l\'épreuve.';
+        }
+    }
+
+    // ============================================================
+    // ANALYSE CONTINUE (avec 20s de délai)
+    // ============================================================
+    async function analyzeFrame() {
+        if (!quizActive || isInterrupted) return;
+        if (!camReady) {
+            // Tenter de relancer la lecture si elle est en pause
+            if (webcamVideo.paused) {
+                try { await webcamVideo.play(); } catch(e) {}
+            }
+            return;
+        }
+
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = webcamVideo.videoWidth || 640;
+        canvas.height = webcamVideo.videoHeight || 480;
+        ctx.drawImage(webcamVideo, 0, 0, canvas.width, canvas.height);
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = imageData.data;
+
+        // Vérifier la luminosité
+        let totalLum = 0;
+        for (let i = 0; i < data.length; i += 4) {
+            totalLum += 0.299 * data[i] + 0.587 * data[i+1] + 0.114 * data[i+2];
+        }
+        const avgLum = totalLum / (data.length / 4);
+        if (avgLum < 30) {
+            interruptQuiz('Image trop sombre détectée pendant l\'épreuve');
+            return;
+        }
+
+        // Détection faciale (FaceDetector ou fallback)
+        if (window.FaceDetector) {
+            try {
+                const detector = new FaceDetector({ maxDetectedFaces: 2, fastMode: true });
+                const faces = await detector.detect(webcamVideo);
+                const count = faces.length;
+                if (count === 0) {
+                    if (faceLostTimestamp === null) faceLostTimestamp = Date.now();
+                    else if (Date.now() - faceLostTimestamp > 20000) {
+                        interruptQuiz('Visage non détecté pendant plus de 20 secondes (tête tournée ou absent)');
+                        return;
+                    }
+                    visionLed.className = 'status-led red';
+                    visionStatus.textContent = '🔴 Visage perdu';
+                } else {
+                    faceLostTimestamp = null;
+                    if (count > 1) {
+                        interruptQuiz('Plusieurs visages détectés (autre étudiant)');
+                        return;
+                    }
+                    visionLed.className = 'status-led green';
+                    visionStatus.textContent = '✅ Visage OK';
+                }
+            } catch(e) {
+                fallbackMotionDetection(ctx, canvas.width, canvas.height);
+            }
+        } else {
+            fallbackMotionDetection(ctx, canvas.width, canvas.height);
+        }
+
+        // Détection d'écran lumineux (téléphone)
+        if (hasBrightObject(ctx, canvas.width, canvas.height)) {
+            interruptQuiz('Écran lumineux détecté (téléphone / tablette)');
+        }
+    }
+
+    // Fallback motion
+    function fallbackMotionDetection(ctx, width, height) {
+        const imageData = ctx.getImageData(0, 0, width, height);
+        const data = imageData.data;
+        if (!previousFrameData) {
+            previousFrameData = new Uint8ClampedArray(data);
+            return;
+        }
+        let changedPixels = 0;
+        const threshold = 30;
+        for (let i = 0; i < data.length; i += 4) {
+            const r = Math.abs(data[i] - previousFrameData[i]);
+            const g = Math.abs(data[i+1] - previousFrameData[i+1]);
+            const b = Math.abs(data[i+2] - previousFrameData[i+2]);
+            if (r + g + b > threshold * 3) changedPixels++;
+        }
+        previousFrameData = new Uint8ClampedArray(data);
+        const changeRatio = changedPixels / (data.length / 4);
+        if (changeRatio > 0.3) {
+            if (faceLostTimestamp === null) faceLostTimestamp = Date.now();
+            else if (Date.now() - faceLostTimestamp > 20000) {
+                interruptQuiz('Mouvement important détecté > 20s (fallback)');
+            }
+        } else {
+            faceLostTimestamp = null;
+        }
+    }
+
+    function hasBrightObject(ctx, width, height) {
+        const imageData = ctx.getImageData(0, 0, width, height);
+        const data = imageData.data;
+        const blockSize = 50;
+        for (let y = 0; y < height; y += blockSize) {
+            for (let x = 0; x < width; x += blockSize) {
+                let sum = 0, count = 0;
+                for (let dy = 0; dy < blockSize && y+dy < height; dy++) {
+                    for (let dx = 0; dx < blockSize && x+dx < width; dx++) {
+                        const idx = ((y+dy)*width + (x+dx)) * 4;
+                        sum += 0.299*data[idx] + 0.587*data[idx+1] + 0.114*data[idx+2];
+                        count++;
+                    }
+                }
+                const avg = sum / count;
+                if (avg > 220 && count > 100) return true;
+            }
+        }
+        return false;
+    }
+
+    // ============================================================
+    // AFFICHAGE, NAVIGATION, FIN QUIZ (inchangés)
+    // ============================================================
+    function renderQuestion() {
+        if (isInterrupted) return;
+        const data = quizData[currentIndex];
+        exerciseInfo.innerHTML = `<span class="exercise-tag">${data.exNum}</span><span style="margin-left:8px;font-weight:600;">${data.exTitle}</span><div class="exercise-context">${data.context}</div>`;
+        questionText.innerHTML = data.question;
+        optionsContainer.innerHTML = '';
+        data.options.forEach((opt, idx) => {
+            const label = document.createElement('label');
+            label.className = 'option-label';
+            if (userAnswers[currentIndex] === idx) label.classList.add('selected');
+            const input = document.createElement('input');
+            input.type = 'radio';
+            input.name = 'question';
+            input.value = idx;
+            if (userAnswers[currentIndex] === idx) input.checked = true;
+            input.addEventListener('change', () => {
+                optionsContainer.querySelectorAll('.option-label').forEach(l => l.classList.remove('selected'));
+                label.classList.add('selected');
+                userAnswers[currentIndex] = idx;
+            });
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(' ' + opt));
+            optionsContainer.appendChild(label);
+        });
+        questionSlide.style.transition = 'none';
+        questionSlide.style.transform = 'translateX(0)';
+        questionSlide.style.opacity = '1';
+        questionCounter.textContent = `${currentIndex + 1} / ${total}`;
+        progressFill.style.width = `${((currentIndex + 1) / total) * 100}%`;
+        prevBtn.disabled = (currentIndex === 0);
+        if (currentIndex === total - 1) { nextBtn.textContent = '✅ Terminer'; nextBtn.className = 'btn btn-success'; } else { nextBtn.textContent = 'Suivant ▶'; nextBtn.className = 'btn'; }
+        if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([exerciseInfo, questionText, optionsContainer]).catch(()=>{});
+    }
+
+    function nextQuestion() {
+        if (isInterrupted || !quizActive) return;
+        if (currentIndex === total - 1) finishQuiz(false);
+        else { currentIndex++; renderQuestion(); }
+    }
+    function prevQuestion() {
+        if (isInterrupted || !quizActive) return;
+        if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    }
+
+    function finishQuiz(interrupted = false) {
+        if (!quizActive && !interrupted) return;
+        if (interrupted) isInterrupted = true;
+        quizActive = false;
+        clearInterval(timerInterval);
+        clearInterval(monitoringInterval);
+        clearInterval(camCheckInterval);
+
+        let score = 0; const details = []; const stats = {};
+        quizData.forEach((q, idx) => {
+            const ua = userAnswers[idx];
+            const isCorrect = (ua !== null && ua === q.answer);
+            if (isCorrect) score++;
+            const userAnsText = (ua !== null) ? q.options[ua] : 'Non répondue';
+            details.push({ index: idx, exNum: q.exNum, question: q.question, userAns: userAnsText, correctAns: q.options[q.answer], isCorrect, formula: q.formula });
+            const key = q.exNum; if (!stats[key]) stats[key] = { total: 0, correct: 0 }; stats[key].total++; if (isCorrect) stats[key].correct++;
+        });
+
+        quizScreen.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+
+        if (interrupted) {
+            interruptBanner.classList.remove('hidden');
+            interruptBanner.textContent = '⚠️ Épreuve interrompue – auto-envoi effectué.';
+        } else interruptBanner.classList.add('hidden');
+
+        finalScore.textContent = `${score} / ${total}`;
+        const pct = Math.round((score / total) * 100);
+        let msg = interrupted ? '🔒 Épreuve interrompue – résultats envoyés.' : (pct >= 80 ? '🏆 Excellent !' : pct >= 60 ? '👍 Bon travail !' : pct >= 40 ? '📘 Peut mieux faire.' : '💪 Réviser sérieusement.');
+        scoreMessage.textContent = msg + ` (${pct}%)`;
+
+        statsGrid.innerHTML = '';
+        for (const [key, val] of Object.entries(stats)) {
+            const chip = document.createElement('span');
+            chip.className = 'stat-chip';
+            chip.innerHTML = `${key} : <span class="good">${val.correct}</span> / ${val.total}`;
+            statsGrid.appendChild(chip);
+        }
+
+        reviewContainer.innerHTML = '';
+        details.forEach(d => {
+            const div = document.createElement('div');
+            div.className = `review-item ${d.isCorrect ? 'correct' : 'incorrect'}`;
+            div.dataset.status = d.isCorrect ? 'correct' : 'incorrect';
+            div.innerHTML = `<div class="q-head"><span><strong>Q${d.index+1}</strong> – ${d.exNum}</span><span>${d.isCorrect ? '✅ Correct' : '❌ Incorrect'}</span></div>
+                <div style="font-size:0.95rem;margin-bottom:4px;">${d.question}</div>
+                <div style="font-size:0.95rem;"><span style="font-weight:600;">Votre réponse :</span> ${d.userAns}<br><span style="font-weight:600;color:var(--primary);">Réponse correcte :</span> ${d.correctAns}</div>
+                <div class="formula-block">${d.formula}</div>`;
+            reviewContainer.appendChild(div);
+        });
+        filterSelect.value = 'all'; applyFilter();
+        if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([reviewContainer]).catch(()=>{});
+    }
+
+    function applyFilter() {
+        const val = filterSelect.value;
+        document.querySelectorAll('.review-item').forEach(el => {
+            const status = el.dataset.status;
+            if (val === 'all') el.style.display = 'block';
+            else if (val === 'correct' && status === 'correct') el.style.display = 'block';
+            else if (val === 'incorrect' && status === 'incorrect') el.style.display = 'block';
+            else el.style.display = 'none';
+        });
+    }
+    function toggleAllFormulas() {
+        const blocks = reviewContainer.querySelectorAll('.formula-block');
+        const anyVisible = Array.from(blocks).some(b => b.style.display !== 'none');
+        blocks.forEach(b => b.style.display = anyVisible ? 'none' : 'block');
+        toggleExplainBtn.textContent = anyVisible ? '📖 Afficher les formules' : '📕 Masquer les formules';
+    }
+
+    // ============================================================
+    // CHRONOMÈTRE & SURVEILLANCE CLASSIQUE + APPELS
+    // ============================================================
+    function updateTimerDisplay() {
+        const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+        const secs = String(timeLeft % 60).padStart(2, '0');
+        timeDisplay.textContent = `${mins}:${secs}`;
+        if (timeLeft <= 300) timerBadge.classList.add('warning');
+        else timerBadge.classList.remove('warning');
+    }
+
+    function interruptQuiz(reason) {
+        if (isInterrupted) return;
+        console.warn('🔴 Interruption :', reason);
+        isInterrupted = true;
+        quizActive = false;
+        clearInterval(timerInterval);
+        clearInterval(monitoringInterval);
+        clearInterval(camCheckInterval);
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
+        window.removeEventListener('blur', handleBlur);
+        window.removeEventListener('pagehide', handlePageHide);
+        window.removeEventListener('resize', handleResize);
+        webcamVideo.removeEventListener('pause', handleVideoPause);
+        clearInterval(window.surveillanceConsoleInterval);
+        finishQuiz(true);
+    }
+
+    function handleVisibilityChange() { if (document.hidden && quizActive && !isInterrupted) interruptQuiz('Sortie de l\'onglet (appel ou autre)'); }
+    function handleBlur() { if (quizActive && !isInterrupted) interruptQuiz('Perte de focus (appel reçu)'); }
+    function handlePageHide() { if (quizActive && !isInterrupted) interruptQuiz('Fermeture de page'); }
+    function handleResize() {
+        if (!quizActive || isInterrupted) return;
+        const w = window.innerWidth, h = window.innerHeight;
+        if (w < initialWindowWidth * 0.7 || h < initialWindowHeight * 0.7) interruptQuiz('Réduction excessive de la fenêtre');
+    }
+    function handleVideoPause() {
+        if (quizActive && !isInterrupted) {
+            interruptQuiz('Flux vidéo interrompu (appel ou autre application)');
+        }
+    }
+
+    function activateSurveillance() {
+        initialWindowWidth = window.innerWidth;
+        initialWindowHeight = window.innerHeight;
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+        window.addEventListener('blur', handleBlur);
+        window.addEventListener('pagehide', handlePageHide);
+        window.addEventListener('resize', handleResize);
+        webcamVideo.addEventListener('pause', handleVideoPause);
+        window.surveillanceConsoleInterval = setInterval(() => {
+            if (!quizActive || isInterrupted) return;
+            if (window.outerHeight - window.innerHeight > 200) interruptQuiz('Console ouverte');
+        }, 1000);
+    }
+
+    // ============================================================
+    // DÉMARRAGE
+    // ============================================================
+    function startQuiz() {
+        if (quizActive || !luminosityOK) return;
+        quizActive = true;
+        isInterrupted = false;
+        userAnswers.fill(null);
+        currentIndex = 0;
+        captureScreen.classList.add('hidden');
+        quizScreen.classList.remove('hidden');
+        resultScreen.classList.add('hidden');
+        interruptBanner.classList.add('hidden');
+        timeLeft = 1800;
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            updateTimerDisplay();
+            if (timeLeft <= 0) { clearInterval(timerInterval); if (!isInterrupted) finishQuiz(false); }
+        }, 1000);
+
+        activateSurveillance();
+        renderQuestion();
+
+        // Surveillance visuelle toutes les secondes
+        monitoringInterval = setInterval(analyzeFrame, 1000);
+    }
+
+    // ============================================================
+    // ÉVÉNEMENTS
+    // ============================================================
+    activateCamBtn.addEventListener('click', startWebcam);
+    captureBtn.addEventListener('click', capturePhoto);
+    startAfterCaptureBtn.addEventListener('click', startQuiz);
+    prevBtn.addEventListener('click', prevQuestion);
+    nextBtn.addEventListener('click', nextQuestion);
+    filterSelect.addEventListener('change', applyFilter);
+    toggleExplainBtn.addEventListener('click', toggleAllFormulas);
+    document.addEventListener('keydown', (e) => {
+        if (!quizActive || isInterrupted) return;
+        if (e.key === 'ArrowRight') nextQuestion();
+        if (e.key === 'ArrowLeft') prevQuestion();
+    });
+
+    // INIT
+    captureScreen.classList.remove('hidden');
+    quizScreen.classList.add('hidden');
+    resultScreen.classList.add('hidden');
+    startAfterCaptureBtn.disabled = true;
+    captureBtn.disabled = true;
+    updateTimerDisplay();
+</script>
+</body>
+</html>
